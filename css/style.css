@@ -1,4 +1,3 @@
-/* Eazy Buy - bordô, branco e preto */
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap');
 
 :root {
@@ -28,11 +27,17 @@ nav a:hover, nav a[aria-current="page"] { border-color: var(--bordo); }
 .btn-contorno { background: transparent; border-color: var(--branco); }
 nav a.btn { border-bottom: 2px solid var(--bordo); }
 
-/* Hero */
-.hero { background: linear-gradient(135deg, var(--bordo-escuro), var(--bordo) 60%, var(--preto)); padding: 90px 20px; }
-.hero div { max-width: 1100px; margin: auto; }
+/* Banner com imagens passando */
+.hero { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--bordo-escuro), var(--bordo) 60%, var(--preto)); padding: 90px 20px; }
+.slides { position: absolute; inset: 0; }
+.slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; animation: passar 18s infinite; }
+.slide:nth-child(2) { animation-delay: 6s; }
+.slide:nth-child(3) { animation-delay: 12s; }
+.slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(74,10,29,.92), rgba(10,10,10,.45)); }
+.hero-texto { position: relative; z-index: 1; max-width: 1100px; margin: auto; }
 .hero h1 { font-size: clamp(3rem, 10vw, 7rem); text-transform: uppercase; max-width: 10ch; }
 .hero p { max-width: 45ch; margin: 20px 0 30px; font-size: 1.15rem; }
+@keyframes passar { 0% { opacity: 0; } 5% { opacity: 1; } 33% { opacity: 1; } 38% { opacity: 0; } 100% { opacity: 0; } }
 
 main section { max-width: 1100px; margin: auto; padding: 60px 20px; }
 main h2 { font-size: 2.2rem; margin-bottom: 8px; }
