@@ -55,12 +55,12 @@
 
   <script>
     const shows = {
-      1: { nome: "Noite Sertaneja", data: "20 DEZ · SÁB", hora: "21h", local: "Arena Central, Goiânia - GO", preco: 80, classif: "Livre", desc: "Uma noite com os maiores sucessos do sertanejo, banda ao vivo e muita animação." },
-      2: { nome: "Festival Rock Cerrado", data: "27 DEZ · SÁB", hora: "18h", local: "Parque de Eventos, Goiânia - GO", preco: 120, classif: "16 anos", desc: "Bandas de rock de todo o Brasil em um dia inteiro de festival." },
-      3: { nome: "Pop Night", data: "10 JAN · SEX", hora: "22h", local: "Espaço Show, Anápolis - GO", preco: 95, classif: "14 anos", desc: "Os hits do pop em uma noite com show, luzes e pista de dança." },
-      4: { nome: "Roda de Pagode", data: "17 JAN · SÁB", hora: "19h", local: "Clube Bordô, Goiânia - GO", preco: 60, classif: "Livre", desc: "Pagode raiz e sucessos atuais, para cantar junto com os amigos." },
-      5: { nome: "Noite de Jazz", data: "24 JAN · SÁB", hora: "20h", local: "Teatro Municipal, Goiânia - GO", preco: 70, classif: "Livre", desc: "Uma noite elegante com jazz ao vivo e clássicos reinventados." },
-      6: { nome: "Stand-up Comedy", data: "31 JAN · SÁB", hora: "20h30", local: "Casa de Shows, Aparecida - GO", preco: 50, classif: "16 anos", desc: "Humoristas se revezam no palco em uma noite de muitas risadas." }
+      1: { nome: "Noite Sertaneja", data: "20 DEZ · DOM", hora: "21h", local: "Pecuária de Goiânia, Goiânia - GO", preco: 80, classif: "Livre", desc: "Uma noite com os maiores sucessos do sertanejo, banda ao vivo e muita animação." },
+      2: { nome: "Festival Rock Cerrado", data: "27 DEZ · DOM", hora: "18h", local: "Estádio Serra Dourada, Goiânia - GO", preco: 120, classif: "16 anos", desc: "Bandas de rock de todo o Brasil em um dia inteiro de festival." },
+      3: { nome: "Pop Night", data: "10 JAN · DOM", hora: "22h", local: "Goiânia Arena, Goiânia - GO", preco: 95, classif: "14 anos", desc: "Os hits do pop em uma noite com show, luzes e pista de dança." },
+      4: { nome: "Roda de Pagode", data: "17 JAN · DOM", hora: "19h", local: "Tapera's Samba e Pagode, Goiânia - GO", preco: 60, classif: "Livre", desc: "Pagode raiz e sucessos atuais, para cantar junto com os amigos." },
+      5: { nome: "Festival Eletrofunk", data: "31 DEZ · QUI", hora: "22h", local: "Arena Multiplace, Goiânia - GO", preco: 150, classif: "18 anos", desc: "Festival de eletrofunk para virar o ano dançando, com DJs, luzes e a contagem regressiva da virada." },
+      6: { nome: "Stand-up Comedy", data: "31 JAN · DOM", hora: "20h30", local: "Teatro Rio Vermelho, Goiânia - GO", preco: 50, classif: "16 anos", desc: "Humoristas se revezam no palco em uma noite de muitas risadas." }
     };
 
     function moeda(v) {
@@ -81,6 +81,12 @@
       document.getElementById("local").textContent = show.local;
       document.getElementById("hora").textContent = show.hora;
       document.getElementById("classif").textContent = show.classif;
+
+      const topo = document.querySelector(".detalhe-topo");
+      topo.style.backgroundColor = "#7a1230";
+      topo.style.backgroundImage = "linear-gradient(rgba(74,10,29,.5), rgba(0,0,0,.85)), url('css/imagens/show" + id + ".jpg')";
+      topo.style.backgroundSize = "cover";
+      topo.style.backgroundPosition = "center";
 
       const tipo = document.getElementById("tipo");
       const qtd = document.getElementById("qtd");
