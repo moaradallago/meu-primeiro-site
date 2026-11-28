@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show | Eazy Buy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="logo"><img src="css/imagens/Compra.png" alt="Eazy Buy"></a>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="carrinho.html">Carrinho</a>
+        <a href="login.html" class="btn btn-contorno">Entrar</a>
+        <a href="cadastro.html" class="btn">Cadastrar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="conteudo">
+      <div class="detalhe-topo">
+        <small id="data"></small>
+        <h1 id="nome"></h1>
+      </div>
+      <div class="detalhe-corpo">
+        <div>
+          <h2>Sobre o show</h2>
+          <p id="descricao"></p>
+          <ul class="dados">
+            <li><strong>Local:</strong> <span id="local"></span></li>
+            <li><strong>Horário:</strong> <span id="hora"></span></li>
+            <li><strong>Classificação:</strong> <span id="classif"></span></li>
+          </ul>
+        </div>
+        <div class="compra">
+          <h2>Ingressos</h2>
+          <label for="tipo">Tipo</label>
+          <select id="tipo">
+            <option value="inteira">Inteira</option>
+            <option value="meia">Meia-entrada (50%)</option>
+          </select>
+          <label for="qtd">Quantidade</label>
+          <input type="number" id="qtd" min="1" max="10" value="1">
+          <p class="total">Total: <strong id="total"></strong></p>
+          <button class="btn" id="add" type="button">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Eazy Buy · Projeto de venda de ingressos de show</p></footer>
+
+  <script>
+    const shows = {
+      1: { nome: "Noite Sertaneja", data: "20 DEZ · SÁB", hora: "21h", local: "Arena Central, Goiânia - GO", preco: 80, classif: "Livre", desc: "Uma noite com os maiores sucessos do sertanejo, banda ao vivo e muita animação." },
+      2: { nome: "Festival Rock Cerrado", data: "27 DEZ · SÁB", hora: "18h", local: "Parque de Eventos, Goiânia - GO", preco: 120, classif: "16 anos", desc: "Bandas de rock de todo o Brasil em um dia inteiro de festival." },
+      3: { nome: "Pop Night", data: "10 JAN · SEX", hora: "22h", local: "Espaço Show, Anápolis - GO", preco: 95, classif: "14 anos", desc: "Os hits do pop em uma noite com show, luzes e pista de dança." },
+      4: { nome: "Roda de Pagode", data: "17 JAN · SÁB", hora: "19h", local: "Clube Bordô, Goiânia - GO", preco: 60, classif: "Livre", desc: "Pagode raiz e sucessos atuais, para cantar junto com os amigos." },
+      5: { nome: "Noite de Jazz", data: "24 JAN · SÁB", hora: "20h", local: "Teatro Municipal, Goiânia - GO", preco: 70, classif: "Livre", desc: "Uma noite elegante com jazz ao vivo e clássicos reinventados." },
+      6: { nome: "Stand-up Comedy", data: "31 JAN · SÁB", hora: "20h30", local: "Casa de Shows, Aparecida - GO", preco: 50, classif: "16 anos", desc: "Humoristas se revezam no palco em uma noite de muitas risadas." }
+    };
+
+    function moeda(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    const id = new URLSearchParams(location.search).get("id");
+    const show = shows[id];
+
+    if (!show) {
+      document.getElementById("conteudo").innerHTML =
+        '<div class="cartao largo"><h1>Show não encontrado</h1><a class="btn" href="index.html">Ver shows</a></div>';
+    } else {
+      document.title = show.nome + " | Eazy Buy";
+      document.getElementById("data").textContent = show.data;
+      document.getElementById("nome").textContent = show.nome;
+      document.getElementById("descricao").textContent = show.desc;
+      document.getElementById("local").textContent = show.local;
+      document.getElementById("hora").textContent = show.hora;
+      document.getElementById("classif").textContent = show.classif;
+
+      const tipo = document.getElementById("tipo");
+      const qtd = document.getElementById("qtd");
+
+      function precoUnitario() {
+        return tipo.value === "meia" ? show.preco / 2 : show.preco;
+      }
+      function quantidade() {
+        return Math.max(1, Math.min(10, Number(qtd.value) || 1));
+      }
+      function atualizar() {
+        document.getElementById("total").textContent = moeda(precoUnitario() * quantidade());
+      }
+      tipo.addEventListener("change", atualizar);
+      qtd.addEventListener("input", atualizar);
+      atualizar();
+
+      document.getElementById("add").addEventListener("click", function () {
+        const carrinho = JSON.parse(localStorage.getItem("carrinho") || "[]");
+        const existente = carrinho.find(function (i) { return i.id === id && i.tipo === tipo.value; });
+        if (existente) {
+          existente.qtd += quantidade();
+        } else {
+          carrinho.push({ id: id, nome: show.nome, tipo: tipo.value, qtd: quantidade(), preco: precoUnitario() });
+        }
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        location.href = "carrinho.html";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compra concluída | Eazy Buy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="logo"><img src="css/imagens/Compra.png" alt="Eazy Buy"></a>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="carrinho.html">Carrinho</a>
+        <a href="login.html" class="btn btn-contorno">Entrar</a>
+        <a href="cadastro.html" class="btn">Cadastrar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="sucesso" id="area"></section>
+  </main>
+  <footer><p>Eazy Buy · Projeto de venda de ingressos de show</p></footer>
+
+  <script>
+    function moeda(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+    function esc(t) {
+      const d = document.createElement("div");
+      d.textContent = t;
+      return d.innerHTML;
+    }
+
+    const pedido = JSON.parse(localStorage.getItem("pedido") || "null");
+    const area = document.getElementById("area");
+
+    if (!pedido) {
+      area.innerHTML = '<h1>Nenhum pedido encontrado</h1><p style="margin:16px 0"><a class="btn" href="index.html">Ver shows</a></p>';
+    } else {
+      const metodos = { cartao: "Cartão", pix: "Pix", boleto: "Boleto" };
+      let html = "<h1>Compra concluída!</h1>" +
+        "<p style='margin-top:12px'>Obrigado, " + esc(pedido.nome) + ". Seus ingressos digitais estão abaixo (e-mail fictício: " + esc(pedido.email) + ").</p>" +
+        "<p style='margin-top:8px'>Pedido <strong>" + pedido.numero + "</strong> · " + metodos[pedido.metodo] + " · " + moeda(pedido.total) + "</p>";
+
+      pedido.itens.forEach(function (item, n) {
+        for (let k = 1; k <= item.qtd; k++) {
+          html += '<div class="ticket">' +
+            '<div class="t-topo"><strong>' + item.nome + '</strong></div>' +
+            '<div class="t-corpo"><p>' + (item.tipo === "meia" ? "Meia-entrada" : "Inteira") + '</p>' +
+            '<p class="t-codigo">' + pedido.numero + '-' + (n + 1) + '-' + k + '</p></div></div>';
+        }
+      });
+
+      html += '<p style="margin:24px 0"><a class="btn" href="index.html">Voltar ao início</a></p>';
+      area.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

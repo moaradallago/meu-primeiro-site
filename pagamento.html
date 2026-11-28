@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento | Eazy Buy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="logo"><img src="css/imagens/Compra.png" alt="Eazy Buy"></a>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="carrinho.html">Carrinho</a>
+        <a href="login.html" class="btn btn-contorno">Entrar</a>
+        <a href="cadastro.html" class="btn">Cadastrar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Pagamento</h2>
+      <div class="pagamento">
+        <form id="form">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" required>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required>
+
+          <p style="margin-top:18px"><strong>Forma de pagamento</strong></p>
+          <div class="metodos">
+            <label><input type="radio" name="metodo" value="cartao" checked>Cartão</label>
+            <label><input type="radio" name="metodo" value="pix">Pix</label>
+            <label><input type="radio" name="metodo" value="boleto">Boleto</label>
+          </div>
+
+          <div id="box-cartao">
+            <label for="numero">Número do cartão</label>
+            <input type="text" id="numero" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+            <label for="titular">Nome no cartão</label>
+            <input type="text" id="titular">
+            <div class="linha2">
+              <div>
+                <label for="validade">Validade</label>
+                <input type="text" id="validade" maxlength="5" placeholder="MM/AA">
+              </div>
+              <div>
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" inputmode="numeric" maxlength="3" placeholder="000">
+              </div>
+            </div>
+          </div>
+
+          <div id="box-pix" hidden>
+            <p style="margin-top:14px">Código Pix (fictício):</p>
+            <p class="codigo">00020126EAZYBUY-PIX-FICTICIO-0000000000</p>
+          </div>
+
+          <div id="box-boleto" hidden>
+            <p style="margin-top:14px">Linha digitável (fictícia):</p>
+            <p class="codigo">00000.00000 00000.000000 00000.000000 0 00000000000000</p>
+          </div>
+
+          <p class="aviso">Ambiente de teste: nenhum pagamento é real. Não digite dados verdadeiros do seu cartão.</p>
+          <button class="btn" type="submit">Pagar</button>
+        </form>
+
+        <aside class="pedido-resumo">
+          <h3>Resumo do pedido</h3>
+          <div id="itens"></div>
+          <p class="total">Total: <strong id="total"></strong></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><p>Eazy Buy · Projeto de venda de ingressos de show</p></footer>
+
+  <script>
+    const carrinho = JSON.parse(localStorage.getItem("carrinho") || "[]");
+    if (carrinho.length === 0) { location.href = "carrinho.html"; }
+
+    function moeda(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    let total = 0;
+    document.getElementById("itens").innerHTML = carrinho.map(function (i) {
+      total += i.preco * i.qtd;
+      return "<p>" + i.qtd + "x " + i.nome + " (" + (i.tipo === "meia" ? "meia" : "inteira") + ")</p>";
+    }).join("");
+    document.getElementById("total").textContent = moeda(total);
+
+    const camposCartao = document.querySelectorAll("#box-cartao input");
+    function trocar() {
+      const m = document.querySelector('input[name="metodo"]:checked').value;
+      ["cartao", "pix", "boleto"].forEach(function (k) {
+        document.getElementById("box-" + k).hidden = (k !== m);
+      });
+      camposCartao.forEach(function (c) { c.required = (m === "cartao"); });
+    }
+    document.querySelectorAll('input[name="metodo"]').forEach(function (r) {
+      r.addEventListener("change", trocar);
+    });
+    trocar();
+
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const pedido = {
+        numero: "EZB" + Date.now().toString().slice(-8),
+        nome: document.getElementById("nome").value,
+        email: document.getElementById("email").value,
+        metodo: document.querySelector('input[name="metodo"]:checked').value,
+        total: total,
+        itens: carrinho
+      };
+      localStorage.setItem("pedido", JSON.stringify(pedido));
+      localStorage.removeItem("carrinho");
+      location.href = "confirmacao.html";
+    });
+  </script>
+</body>
+</html>

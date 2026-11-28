@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho | Eazy Buy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <a href="index.html" class="logo"><img src="css/imagens/Compra.png" alt="Eazy Buy"></a>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="carrinho.html" aria-current="page">Carrinho</a>
+        <a href="login.html" class="btn btn-contorno">Entrar</a>
+        <a href="cadastro.html" class="btn">Cadastrar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Seu carrinho</h2>
+      <div id="lista"></div>
+      <div class="resumo" id="resumo">
+        <p class="total">Total: <strong id="total"></strong></p>
+        <p style="margin-top:16px">
+          <a href="index.html" class="btn btn-contorno">Continuar comprando</a>
+          <a href="pagamento.html" class="btn">Finalizar compra</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer><p>Eazy Buy · Projeto de venda de ingressos de show</p></footer>
+
+  <script>
+    let carrinho = JSON.parse(localStorage.getItem("carrinho") || "[]");
+
+    function moeda(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function desenhar() {
+      const lista = document.getElementById("lista");
+      const resumo = document.getElementById("resumo");
+      if (carrinho.length === 0) {
+        lista.innerHTML = '<p>Seu carrinho está vazio.</p><p style="margin-top:16px"><a href="index.html" class="btn">Ver shows</a></p>';
+        resumo.style.display = "none";
+        return;
+      }
+      resumo.style.display = "";
+      let total = 0;
+      lista.innerHTML = carrinho.map(function (item, i) {
+        const sub = item.preco * item.qtd;
+        total += sub;
+        const tipo = item.tipo === "meia" ? "Meia-entrada" : "Inteira";
+        return '<div class="item"><div><h3>' + item.nome + '</h3><p>' + tipo + ' · ' + item.qtd + ' x ' + moeda(item.preco) + '</p></div>' +
+               '<div class="item-dir"><strong>' + moeda(sub) + '</strong><button class="remover" type="button" onclick="remover(' + i + ')">Remover</button></div></div>';
+      }).join("");
+      document.getElementById("total").textContent = moeda(total);
+    }
+
+    function remover(i) {
+      carrinho.splice(i, 1);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      desenhar();
+    }
+
+    desenhar();
+  </script>
+</body>
+</html>
